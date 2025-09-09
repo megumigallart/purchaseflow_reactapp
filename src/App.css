@@ -1,38 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@500;700&display=swap');
+
+
+/* Root variables */
+:root {
+  --font-primary: 'Roboto', sans-serif;
+  --font-secondary: 'Montserrat', sans-serif;
+  --color-text: #333;
+  --color-bg: #e5e5e5; /* Ash grey */
+  --color-button: #CBEACE;
+  --color-button-hover: #717171;
+  --secondary-btn: #a1a1a1;
+  --shadow-soft: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  --max-width: 970px;
+  --min-width: 375px; /* iPhone 16 minimum */
+}
+
+body {
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  max-width: 100%;
+  line-height: 1.6;
+  margin-top: 0;
+}
+
+/* Navbar styles */
+.navbar {
+  /* position: fixed;
+  top: 0; */
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem;
+  background-color: #ffffff;
+  box-shadow: var(--shadow-soft);
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-logo {
+  font-family: var(--font-secondary);
+  font-size: 1.5rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar-links li {
+  font-family: var(--font-primary);
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.navbar-links a:hover {
+  color: var(--color-button-hover);
+}
+
+/* Responsive Breakpoint */
+@media (max-width: 970px) {
+  .navbar-container {
+    padding: 0.5rem 1.5rem;
+  }
+
+  .navbar-links {
+    gap: 1.5rem;
+  }
+}
+
+
 .App {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+
+.brand-container {
+  margin-left: 180px;
+  margin-right: 180px;
+}
+.catalog {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+.catalog-img {
+  height: inherit;
+}
+.item-img {
+  height: 100%;
+  width: inherit;
+}
+.item-display {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  flex-wrap: wrap;
+
+}
+.catalog-item {
+  background-color: #dddddd;
+  border-radius: 8px;
+  height: 12rem;
+  width: 12rem;
+  padding: 0 8px;
+  box-shadow: var(--shadow-soft);
+}
+/* MG */
+.item-imgbox {
+  border-radius: 6px;
+  height: 25rem;
+  padding: 0 12px;
+  box-shadow: var(--shadow-soft);
+}
+.item-imgbox:hover {
+  background-color: var(--color-button-hover);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1rem;
+  box-shadow: var(--shadow-soft);
+  background-color: white;
+  border-radius: 8px;
+}
+
+/* Titles and Paragraphs */
+h1, h2, h3, h4 {
+  font-family: var(--font-secondary);
+  color: var(--color-text);
+}
+
+p {
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive Breakpoint */
+@media (max-width: 970px) {
+  body {
+    font-size: 90%;
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+@media (min-width: 375px) {
+  /* Adjust font sizes for smaller screens if needed */
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Button Styles */
+button {
+  padding: 0.8rem 1.5rem;
+  background-color: var(--color-button);
+  color: #000;
+  font-size: 1rem;
+  font-family: var(--font-secondary);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  box-shadow: var(--shadow-soft);
+}
+
+button:hover {
+  background-color: var(--color-button-hover);
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* Form Styles */
+form {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 1rem;
 }
 
-.App-link {
-  color: #61dafb;
+input, textarea {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: inset 0px 1px 4px rgba(0, 0, 0, 0.1);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-button);
+}
+
+label {
+  font-size: 0.9rem;
+  color: #555;
+}
+.gcashmini {
+  height: 46px;
+}
+
+.custom-btn {
+  background-color: #f0f0f0;
+  border-color: var(--secondary-btn);
 }
